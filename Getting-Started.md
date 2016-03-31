@@ -56,7 +56,7 @@ Then run as follows:
 
     $ awasm-search example.yml --log-level=1
 
-On my machine *Awasm* will find a solution in less than a second:
+On my machine, *Awasm* will find a solution in less than a second:
 
 ```
 Program 0, 21:57:57 (found after 0 seconds)
