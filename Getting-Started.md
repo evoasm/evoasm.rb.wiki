@@ -41,7 +41,7 @@ population_size: 1600
 # 0.0 is a perfect match
 min_fitness: 0.01
 
-# parameters to used in the search
+# parameters used during search
 parameters: [reg0, reg1, reg2]
 
 # restrict domain of parameters
