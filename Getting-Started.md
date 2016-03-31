@@ -1,1 +1,103 @@
-Welcome to the awasm wiki!
+# Getting Started
+
+## `awasm-search`
+The easiest way to get started is the `awasm-search` command-line tool.
+
+Put the following into a file, say `example.yml`
+
+```yaml
+instructions:
+  # only instructions that
+  # operate on xmm/ymm registers
+  reg_types: [xmm]
+
+  # regexp to filter by instruction name
+  grep: (add|mul|sqrt).*?sd
+
+# list of examples,
+# here samples of sqrt(x**3 + 2 * x)
+examples:
+  0.0: 0.0
+  0.5: 1.0606601717798212
+  1.0: 1.7320508075688772
+  1.5: 2.5248762345905194
+  2.0: 3.4641016151377544
+  2.5: 4.541475531146237
+  3.0: 5.744562646538029
+  3.5: 7.0622234459127675
+  4.0: 8.48528137423857
+  4.5: 10.00624804809475
+  5.0: 11.61895003862225
+
+# minimal (5) and maximal (15) length (instructions) of
+# programs to consider
+program_size: 5..15
+
+# size of population
+population_size: 1600
+
+# only programs with fitness better (smaller)
+# that this are reported
+# 0.0 is a perfect match
+min_fitness: 0.01
+
+# parameters to used in the search
+parameters: [reg0, reg1, reg2]
+
+# restrict domain of parameters
+# only allow 4 registers
+domains:
+  reg0: &regs [XMM0, XMM1, XMM2, XMM3]
+  reg1: *regs
+  reg2: *regs
+```
+
+Then run as follows:
+
+    $ awasm-search example.yml --log-level=1
+
+On my machine *Awasm* will find a solution in less than a second:
+
+```
+Program 0, 21:57:57 (found after 0 seconds)
+0x55d917ae25a0:  vmulsd   xmm3, xmm1, xmm1
+0x55d917ae25a4:  mulsd   xmm3, xmm2
+0x55d917ae25a8:  addsd   xmm1, xmm1
+0x55d917ae25ac:  sqrtsd   xmm0, xmm3
+0x55d917ae25b0:  vaddsd   xmm3, xmm3, xmm1
+0x55d917ae25b4:  addsd   xmm0, xmm0
+0x55d917ae25b8:  vsqrtsd   xmm1, xmm0, xmm3
+0x55d917ae25bc:  addsd   xmm3, xmm2
+0x55d917ae25c0:  vaddsd   xmm3, xmm1, xmm0
+```
+
+Once found a solution, *Awasm* will start a [Pry](http://pryrepl.org/) session that
+allows to further inspect the solution program:
+```ruby
+> fitness          # => 0.0
+> program.run 1.0  # => [1.7320508075688772]
+# test for values not in example list
+> program.run 10.0 # => [31.937438845342623]
+```
+
+## Using `Awasm::Search` from Ruby
+
+```ruby
+def example
+  x64 = X64.new
+  insts = x64.instructions.select { |inst|  ... }
+  
+  search = Awasm::Search.new x64,
+             examples: {0.1: 0.2, 0.2: 0.4, ...},
+             instructions: insts,
+             program_size: (1..15),
+             population_size: 1024,
+             parameters: %i(reg0 reg1 reg2)
+
+  search.start! do |program, fitness|
+    puts "Found program #{program.disassemble} with fitness #{fitness}"
+
+    # return false here to stop search
+  end
+end
+```
