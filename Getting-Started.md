@@ -84,7 +84,7 @@ allows to further inspect the solution program:
 
 ```ruby
 def example
-  x64 = X64.new
+  x64 = Awasm::X64.new
   insts = x64.instructions.select { |inst|  ... }
   
   search = Awasm::Search.new x64,
