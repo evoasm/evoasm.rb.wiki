@@ -86,7 +86,8 @@ allows to further inspect the solution program:
 
 ### Intron Elimination
 The solutions found by *Awasm* will contain nonfunctional code (so-called introns).
-Introns can be removed using the `eliminate_introns_method!`
+
+Introns can be removed using the `eliminate_introns!` method.
 
 ```ruby
 > program.eliminate_introns!
