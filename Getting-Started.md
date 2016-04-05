@@ -91,10 +91,10 @@ Introns can be removed using the `eliminate_introns!` method.
 
 ```ruby
 > program.eliminate_introns!
-> program.disassemble #=> ["0x555556ceb620:  mulsd   xmm2, xmm1",
-                           "0x555556ceb624:  vfmadd132sd   xmm3, xmm0, xmm2",
-                           "0x555556ceb629:  vaddsd   xmm1, xmm3, xmm1",
-                           "0x555556ceb62d:  sqrtsd   xmm1, xmm1"]
+> program.disassemble # => ["0x555556ceb620:  mulsd   xmm2, xmm1",
+                      #     "0x555556ceb624:  vfmadd132sd   xmm3, xmm0, xmm2",
+                      #     "0x555556ceb629:  vaddsd   xmm1, xmm3, xmm1",
+                      #     "0x555556ceb62d:  sqrtsd   xmm1, xmm1"]
 ```
 
 As you can see, this can considerably shorten the size of the solution.
