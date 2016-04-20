@@ -37,7 +37,7 @@ program_size: 5..15
 population_size: 1600
 
 # only programs with fitness better (smaller)
-# that this are reported
+# than this are reported
 # 0.0 is a perfect match
 min_fitness: 0.01
 
