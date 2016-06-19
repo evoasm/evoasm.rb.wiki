@@ -1,7 +1,7 @@
 # Getting Started
 
-## `awasm-search`
-The easiest way to get started is the `awasm-search` command-line tool.
+## `evoasm-search`
+The easiest way to get started is the `evoasm-search` command-line tool.
 
 Put the following into a file, say `example.yml`
 
@@ -54,9 +54,9 @@ domains:
 
 Then run as follows:
 
-    $ awasm-search example.yml --log-level=1
+    $ evoasm-search example.yml --log-level=1
 
-On my machine, *Awasm* will find a solution in less than a second:
+On my machine, *Evoasm* will find a solution in less than a second:
 
 ```
 Program 0, 21:57:57 (found after 0 seconds)
@@ -75,7 +75,7 @@ Program 0, 21:57:57 (found after 0 seconds)
 
 ```
 
-Once found a solution, *Awasm* will start a [Pry](http://pryrepl.org/) session that
+Once found a solution, *Evoasm* will start a [Pry](http://pryrepl.org/) session that
 allows to further inspect the solution program:
 ```ruby
 > fitness          # => 0.0
@@ -85,7 +85,7 @@ allows to further inspect the solution program:
 ```
 
 ### Intron Elimination
-The solutions found by *Awasm* will contain nonfunctional code (so-called introns).
+The solutions found by *Evoasm* will contain nonfunctional code (so-called introns).
 
 Introns can be removed using the `eliminate_introns!` method.
 
@@ -102,19 +102,19 @@ As you can see, this can considerably shorten the size of the solution.
 
 
 
-## Using `Awasm::Search` from Ruby
+## Using `Evoasm::Search` from Ruby
 
 ```ruby
 def example
-  x64 = Awasm::X64.new
+  x64 = Evoasm::X64.new
   insts = x64.instructions.select { |inst|  ... }
   
-  search = Awasm::Search.new x64,
-             examples: {0.1: 0.2, 0.2: 0.4, ...},
-             instructions: insts,
-             program_size: (1..15),
-             population_size: 1024,
-             parameters: %i(reg0 reg1 reg2)
+  search = Evoasm::Search.new x64,
+              examples: {0.1: 0.2, 0.2: 0.4, ...},
+              instructions: insts,
+              program_size: (1..15),
+              population_size: 1024,
+              parameters: %i(reg0 reg1 reg2)
 
   search.start! do |program, fitness|
     puts "Found program #{program.disassemble} with fitness #{fitness}"
