@@ -29,17 +29,20 @@ examples:
   4.5: 10.00624804809475
   5.0: 11.61895003862225
 
+# number of kernels
+program_size: 1
+
 # minimal (5) and maximal (15) length (instructions) of
-# programs to consider
-program_size: 5..15
+# kernels to consider
+kernel_size: 5..15
 
 # size of population
 population_size: 1600
 
-# only programs with fitness better (smaller)
+# only programs with loss less
 # than this are reported
 # 0.0 is a perfect match
-min_fitness: 0.01
+max_loss: 0.01
 
 # parameters used during search
 parameters: [reg0, reg1, reg2]
